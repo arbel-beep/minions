@@ -60,6 +60,15 @@ can own it. Point it at the installed hook once, e.g. on Windows:
 }
 ```
 
+or on macOS/Linux:
+
+```
+"statusLine": {
+  "type": "command",
+  "command": "bash \"<path from `claude plugin list` cache dir>/hooks/minions-statusline.sh\""
+}
+```
+
 **Standalone installs** (`hooks/install.ps1` / `hooks/install.sh`) do this
 step for you automatically, merging with an existing caveman statusline if
 one is found.
