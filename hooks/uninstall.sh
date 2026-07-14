@@ -33,7 +33,21 @@ if (settings.hooks) {
   }
 }
 if (typeof settings.statusLine === 'object' && settings.statusLine && settings.statusLine.command && settings.statusLine.command.includes('minions')) {
-  delete settings.statusLine;
+  let restored = false;
+  try {
+    const cacheDir = process.env.HOME + '/.claude/plugins/cache/caveman/caveman';
+    if (fs.existsSync(cacheDir)) {
+      for (const v of fs.readdirSync(cacheDir)) {
+        const candidate = cacheDir + '/' + v + '/hooks/caveman-statusline.sh';
+        if (fs.existsSync(candidate)) {
+          settings.statusLine = { type: 'command', command: 'bash \"' + candidate + '\"' };
+          restored = true;
+          break;
+        }
+      }
+    }
+  } catch (_) {}
+  if (!restored) delete settings.statusLine;
 }
 fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
 console.log('  Hooks unwired from settings.json');

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace">
+  <style>
+    .bar { fill: #1e1e1e; }
+    .path { fill: #808080; font-size: 14px; }
+    .label { fill: #808080; font-size: 12px; }
+    .badge { font-size: 14px; font-weight: 700; }
+  </style>
+  <rect width="900" height="300" fill="#0d0d0d"/>
+
+  <text x="16" y="20" class="label">stuart / off — no badge, statusline just shows the normal cwd/branch</text>
+  <rect x="16" y="28" width="868" height="34" rx="4" class="bar"/>
+  <text x="28" y="50" class="path">~/projects/minions-plugin (master)</text>
+
+  <text x="16" y="88" class="label">kevin — blue</text>
+  <rect x="16" y="96" width="868" height="34" rx="4" class="bar"/>
+  <text x="28" y="118" class="path">~/projects/minions-plugin (master)</text>
+  <text x="330" y="118" fill="#3f8fff" class="badge">[KEVIN]</text>
+
+  <text x="16" y="156" class="label">bob — gold</text>
+  <rect x="16" y="164" width="868" height="34" rx="4" class="bar"/>
+  <text x="28" y="186" class="path">~/projects/minions-plugin (master)</text>
+  <text x="330" y="186" fill="#d7af00" class="badge">[BOB]</text>
+
+  <text x="16" y="224" class="label">gru — red · shown alongside caveman's badge if that plugin is active too</text>
+  <rect x="16" y="232" width="868" height="34" rx="4" class="bar"/>
+  <text x="28" y="254" class="path">~/projects/minions-plugin (master)</text>
+  <text x="330" y="254" fill="#d78700" class="badge">[CAVEMAN]</text>
+  <text x="430" y="254" fill="#ff3b30" class="badge">[GRU]</text>
+</svg>

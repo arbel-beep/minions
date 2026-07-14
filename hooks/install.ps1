@@ -114,6 +114,33 @@ ensureHook('SessionStart', 'minions-activate.js', 'Loading minions...', null);
 ensureHook('UserPromptSubmit', 'minions-mode-tracker.js', 'Tracking minions level...', null);
 ensureHook('PreToolUse', 'minions-pretooluse.js', 'Minions checking action...', '*');
 
+// Statusline: minions-statusline.ps1 already merges in the caveman plugin's
+// badge (by reading its flag file directly), so it's safe to take over the
+// slot if nothing else has claimed it, or if caveman already has.
+if (!settings.statusLine) {
+  settings.statusLine = {
+    type: 'command',
+    command: 'powershell -ExecutionPolicy Bypass -File "' + managedStatusLinePath + '"'
+  };
+  console.log('  Statusline badge configured.');
+} else {
+  const cmd = typeof settings.statusLine === 'string'
+    ? settings.statusLine
+    : (settings.statusLine.command || '');
+  if (cmd.includes(managedStatusLinePath)) {
+    console.log('  Statusline badge already configured.');
+  } else if (cmd.includes('caveman-statusline')) {
+    settings.statusLine = {
+      type: 'command',
+      command: 'powershell -ExecutionPolicy Bypass -File "' + managedStatusLinePath + '"'
+    };
+    console.log('  Statusline badge configured (now shows [CAVEMAN] + minions level; minions-statusline.ps1 renders both).');
+  } else {
+    console.log('  NOTE: Existing statusline detected - minions badge NOT added.');
+    console.log('        See README.md to merge it into your existing statusline.');
+  }
+}
+
 fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
 console.log('  Hooks wired in settings.json');
 '@

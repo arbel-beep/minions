@@ -22,6 +22,40 @@ it to trust you completely, it keeps a receipt.
 Switch with `/minions <level>`, e.g. `/minions bob`. Bare `/minions` defaults
 to `kevin`. Say "stop minions" or `/minions stuart` to go back to normal.
 
+## Statusline badge
+
+Whichever minion is active shows up in your terminal's statusline, in that
+minion's own color, for as long as the level stays above `stuart`:
+
+![Statusline badge examples: no badge at stuart, blue KEVIN, gold BOB, red GRU shown next to an orange CAVEMAN badge](screenshots/statusline-badges.svg)
+
+- `stuart` → no badge (default Claude Code statusline, untouched)
+- `kevin` → blue `[KEVIN]`
+- `bob` → gold `[BOB]`
+- `gru` → red `[GRU]`
+
+If you also run the [caveman](https://github.com/JuliusBrussee/caveman)
+plugin, `hooks/minions-statusline.sh`/`.ps1` reads its flag file directly and
+renders `[CAVEMAN]` alongside the minions badge — installing minions won't
+silently drop caveman's badge from a shared statusline slot.
+
+**Plugin installs:** `/plugin install minions` wires the SessionStart/
+UserPromptSubmit/PreToolUse hooks automatically, but Claude Code's plugin
+system doesn't have a manifest field for statusline — that's a single
+top-level `statusLine` key in `~/.claude/settings.json`, and only one thing
+can own it. Point it at the installed hook once, e.g. on Windows:
+
+```
+"statusLine": {
+  "type": "command",
+  "command": "powershell -ExecutionPolicy Bypass -File \"<path from `claude plugin list` cache dir>\\hooks\\minions-statusline.ps1\""
+}
+```
+
+**Standalone installs** (`hooks/install.ps1` / `hooks/install.sh`) do this
+step for you automatically, merging with an existing caveman statusline if
+one is found.
+
 ## The Gru safety net
 
 Gru doesn't ask you before anything — that's the point. But every action that

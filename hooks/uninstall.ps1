@@ -33,7 +33,26 @@ if (settings.hooks) {
   }
 }
 if (typeof settings.statusLine === 'object' && settings.statusLine && settings.statusLine.command && settings.statusLine.command.includes('minions')) {
-  delete settings.statusLine;
+  // minions-statusline also rendered caveman's badge (if active) by reading
+  // its flag file directly. Try to hand the slot back to caveman's own
+  // script rather than just deleting statusLine outright.
+  const glob = require('fs').readdirSync;
+  let restored = false;
+  try {
+    const cacheDir = process.env.USERPROFILE + '\\.claude\\plugins\\cache\\caveman\\caveman';
+    if (fs.existsSync(cacheDir)) {
+      const versions = fs.readdirSync(cacheDir);
+      for (const v of versions) {
+        const candidate = cacheDir + '\\' + v + '\\hooks\\caveman-statusline.ps1';
+        if (fs.existsSync(candidate)) {
+          settings.statusLine = { type: 'command', command: 'powershell -ExecutionPolicy Bypass -File "' + candidate + '"' };
+          restored = true;
+          break;
+        }
+      }
+    }
+  } catch (_) {}
+  if (!restored) delete settings.statusLine;
 }
 fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
 console.log('  Hooks unwired from settings.json');
