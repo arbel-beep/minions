@@ -1,0 +1,30 @@
+description = "Switch minions auto-approval level (stuart/kevin/bob/gru) or show status"
+prompt = """
+The user ran `/minions {{args}}`. A UserPromptSubmit hook already wrote the new level
+(or left it unchanged if {{args}} was "status", "review", or empty-but-unrecognized) to
+~/.claude/.minions-level.
+
+If {{args}} is empty or one of stuart/kevin/bob/gru: read ~/.claude/.minions-level to confirm
+the level that's now active, then tell the user in 2-4 short lines what that level means:
+
+- stuart: no auto-approval, normal Claude Code permission prompts for everything.
+- kevin: auto-approves Read/Edit/Write/Glob/Grep (local, reversible). Anything networked,
+  shared, or destructive still asks.
+- bob: auto-approves almost everything except a hardcoded blocklist (force-push, rm -rf,
+  DROP/TRUNCATE, publish/release commands, secret files like .env/id_rsa/*.pem, etc).
+  Blocklist items still ask.
+- gru: auto-approves EVERYTHING, including the blocklist. Every blocklist-matching action
+  taken gets appended to ~/.claude/.minions-log.jsonl. Tell the user to run
+  `/minions-review` periodically (or now, if the log already has entries) to see what
+  Gru approved and optionally demote specific action types back to "always ask" — a
+  per-action exception ("little gru").
+
+If {{args}} is "status": read ~/.claude/.minions-level and, if it exists, count lines in
+~/.claude/.minions-log.jsonl and entries in ~/.claude/.minions-exceptions.json, and report
+current level + pending log count + active exceptions count.
+
+If {{args}} is "review": just tell the user to run `/minions-review` instead (that command
+does the actual walkthrough).
+
+Keep the response short — this is a status readout, not an essay.
+"""

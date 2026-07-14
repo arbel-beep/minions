@@ -1,0 +1,46 @@
+{
+  "name": "minions",
+  "description": "Tiered auto-approval for Claude Code tool permissions. Four levels (Stuart/Kevin/Bob/Gru) trade approval friction for speed, with an audit log and per-action opt-out list (\"little gru\") for anything Gru approved that you'd rather keep asking about.",
+  "author": {
+    "name": "you"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/minions-activate.js",
+            "timeout": 5,
+            "statusMessage": "Loading minions..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/minions-mode-tracker.js",
+            "timeout": 5,
+            "statusMessage": "Tracking minions level..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/minions-pretooluse.js",
+            "timeout": 5,
+            "statusMessage": "Minions checking action..."
+          }
+        ]
+      }
+    ]
+  }
+}

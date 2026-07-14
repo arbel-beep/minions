@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 700" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace">
+  <style>
+    .bg { fill: #1e1e1e; }
+    .titlebar { fill: #323233; }
+    .title { fill: #cccccc; font-size: 13px; font-weight: 600; }
+    .dot-r { fill: #ff5f56; }
+    .dot-y { fill: #ffbd2e; }
+    .dot-g { fill: #27c93f; }
+    .cmd { fill: #d4d4d4; font-size: 14px; }
+    .prompt { fill: #6a9955; font-size: 14px; }
+    .ok { fill: #4ec9b0; font-size: 14px; font-weight: 600; }
+    .warn { fill: #dcb267; font-size: 14px; font-weight: 600; }
+    .ask { fill: #cccccc; font-size: 14px; }
+    .dim { fill: #808080; font-size: 13px; }
+  </style>
+  <rect width="1320" height="700" fill="#0d0d0d"/>
+
+  <!-- Panel template x=20/680, y=20/380 -->
+
+  <!-- STUART -->
+  <g transform="translate(20,20)">
+    <rect width="620" height="320" rx="8" class="bg"/>
+    <rect width="620" height="30" rx="8" class="titlebar"/>
+    <rect y="15" width="620" height="15" class="titlebar"/>
+    <circle cx="18" cy="15" r="6" class="dot-r"/>
+    <circle cx="38" cy="15" r="6" class="dot-y"/>
+    <circle cx="58" cy="15" r="6" class="dot-g"/>
+    <text x="310" y="19" text-anchor="middle" class="title">STUART — cautious (default)</text>
+    <text x="16" y="56" class="prompt">$ <tspan class="cmd">rm -rf build/</tspan></text>
+    <text x="16" y="90" class="warn">⚠ Claude wants to run a Bash command</text>
+    <text x="16" y="112" class="cmd">   rm -rf build/</text>
+    <text x="16" y="146" class="ask">Allow this action? </text>
+    <text x="140" y="146" class="ok">[y] Yes  [n] No  [a] Always</text>
+    <text x="16" y="180" class="dim">— waiting for you, every time —</text>
+  </g>
+
+  <!-- KEVIN -->
+  <g transform="translate(680,20)">
+    <rect width="620" height="320" rx="8" class="bg"/>
+    <rect width="620" height="30" rx="8" class="titlebar"/>
+    <rect y="15" width="620" height="15" class="titlebar"/>
+    <circle cx="18" cy="15" r="6" class="dot-r"/>
+    <circle cx="38" cy="15" r="6" class="dot-y"/>
+    <circle cx="58" cy="15" r="6" class="dot-g"/>
+    <text x="310" y="19" text-anchor="middle" class="title">KEVIN — assistant</text>
+    <text x="16" y="56" class="prompt">$ <tspan class="cmd">Edit src/app.js</tspan></text>
+    <text x="16" y="78" class="ok">✓ minions[kevin]: auto-approved (local-write)</text>
+    <text x="16" y="112" class="prompt">$ <tspan class="cmd">rm -rf build/</tspan></text>
+    <text x="16" y="146" class="warn">⚠ Claude wants to run a Bash command</text>
+    <text x="16" y="168" class="cmd">   rm -rf build/</text>
+    <text x="16" y="202" class="ask">Allow this action? </text>
+    <text x="140" y="202" class="ok">[y] Yes  [n] No  [a] Always</text>
+    <text x="16" y="236" class="dim">reads/edits auto-approved — anything shared or destructive still asks</text>
+  </g>
+
+  <!-- BOB -->
+  <g transform="translate(20,360)">
+    <rect width="620" height="320" rx="8" class="bg"/>
+    <rect width="620" height="30" rx="8" class="titlebar"/>
+    <rect y="15" width="620" height="15" class="titlebar"/>
+    <circle cx="18" cy="15" r="6" class="dot-r"/>
+    <circle cx="38" cy="15" r="6" class="dot-y"/>
+    <circle cx="58" cy="15" r="6" class="dot-g"/>
+    <text x="310" y="19" text-anchor="middle" class="title">BOB — foreman</text>
+    <text x="16" y="56" class="prompt">$ <tspan class="cmd">git push origin feature/login-fix</tspan></text>
+    <text x="16" y="78" class="ok">✓ minions[bob]: auto-approved (network)</text>
+    <text x="16" y="112" class="prompt">$ <tspan class="cmd">rm -rf build/</tspan></text>
+    <text x="16" y="146" class="warn">⚠ blocklist match: rm-rf — still asks</text>
+    <text x="16" y="168" class="cmd">   rm -rf build/</text>
+    <text x="16" y="202" class="ask">Allow this action? </text>
+    <text x="140" y="202" class="ok">[y] Yes  [n] No  [a] Always</text>
+    <text x="16" y="236" class="dim">almost everything auto-approved — force-push/rm -rf/DROP/publish/secrets still ask</text>
+  </g>
+
+  <!-- GRU -->
+  <g transform="translate(680,360)">
+    <rect width="620" height="320" rx="8" class="bg"/>
+    <rect width="620" height="30" rx="8" class="titlebar"/>
+    <rect y="15" width="620" height="15" class="titlebar"/>
+    <circle cx="18" cy="15" r="6" class="dot-r"/>
+    <circle cx="38" cy="15" r="6" class="dot-y"/>
+    <circle cx="58" cy="15" r="6" class="dot-g"/>
+    <text x="310" y="19" text-anchor="middle" class="title">GRU — full send</text>
+    <text x="16" y="56" class="prompt">$ <tspan class="cmd">rm -rf build/</tspan></text>
+    <text x="16" y="78" class="ok">✓ minions[gru]: auto-approved (extreme: rm-rf)</text>
+    <text x="16" y="98" class="dim">   logged → ~/.claude/.minions-log.jsonl</text>
+    <text x="16" y="132" class="prompt">$ <tspan class="cmd">git push --force origin main</tspan></text>
+    <text x="16" y="154" class="ok">✓ minions[gru]: auto-approved (extreme: git-force-push)</text>
+    <text x="16" y="174" class="dim">   logged → ~/.claude/.minions-log.jsonl</text>
+    <text x="16" y="208" class="ask">Run <tspan class="ok">/minions-review</tspan> later to see everything Gru did</text>
+    <text x="16" y="236" class="dim">nothing asks — every extreme action gets a receipt instead</text>
+  </g>
+</svg>

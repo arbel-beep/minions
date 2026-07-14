@@ -1,0 +1,27 @@
+description = "Review extreme actions Gru auto-approved and choose which to always ask about again"
+prompt = """
+Run the minions log review:
+
+1. Read ~/.claude/.minions-log.jsonl (JSON Lines; may not exist — treat missing file as
+   "no entries"). Each line has: ts, level, toolName, matchedPattern, approved.
+2. Read ~/.claude/.minions-exceptions.json if present (array of {pattern, reason, addedAt}).
+   Patterns already in this list are permanently demoted to "always ask" regardless of
+   level — skip those in the summary below since they're already handled.
+3. Group the remaining log entries by matchedPattern + toolName. For each group, show:
+   pattern name, count, and 1-2 example actions (tool + short input summary) so the user
+   can tell what actually happened, not just a category label.
+4. If there are zero un-excepted entries, just say so briefly and stop.
+5. Otherwise, use the AskUserQuestion tool to ask the user which of these patterns (if any)
+   they want to demote to "always ask" going forward — this is the "little gru": a
+   standing exception that overrides even Gru level for that specific action type. Offer
+   the patterns found (grouped) as multi-select options, plus let them pick none.
+6. For each pattern the user selects, append {pattern, reason: "<short reason from
+   context>", addedAt: "<ISO timestamp>"} to ~/.claude/.minions-exceptions.json (create the
+   file as `[]` first if it doesn't exist, read-modify-write, don't clobber existing
+   entries).
+7. After writing exceptions, clear ~/.claude/.minions-log.jsonl (truncate to empty) so the
+   next review only shows new activity. Confirm to the user what was added and that the
+   log was cleared.
+
+Do this yourself using Read/Write/Edit and AskUserQuestion — don't just describe the steps.
+"""

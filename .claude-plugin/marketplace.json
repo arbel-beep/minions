@@ -1,0 +1,13 @@
+{
+  "name": "minions",
+  "owner": {
+    "name": "you"
+  },
+  "plugins": [
+    {
+      "name": "minions",
+      "source": "./",
+      "description": "Tiered auto-approval levels for Claude Code (Stuart/Kevin/Bob/Gru) with audit log and per-action opt-out."
+    }
+  ]
+}
