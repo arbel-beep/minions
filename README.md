@@ -1,3 +1,5 @@
+![minions banner](assets/banner.png)
+
 # minions
 
 Claude Code asks before every risky action. Sometimes that's exactly what you
