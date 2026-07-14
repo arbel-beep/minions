@@ -8,6 +8,12 @@ want. Sometimes you're deep in a throwaway branch and just want it to go.
 and — critically — it never quietly disables the guardrails. When you tell
 it to trust you completely, it keeps a receipt.
 
+> **Disclaimer:** This project is not affiliated with, endorsed by, or
+> sponsored by Illumination, Universal Pictures, or any owner of the
+> *Minions* / *Despicable Me* franchise. "minions" and the level nicknames
+> (Stuart, Kevin, Bob, Gru) are used descriptively and are not official
+> trademarks or artwork of that franchise.
+
 ![Four levels compared: Stuart asks every time, Kevin auto-approves reads/edits, Bob auto-approves everything but a blocklist, Gru auto-approves everything and logs it](screenshots/levels-comparison.svg)
 
 *Mockup built from this plugin's actual hook output (see `hooks/minions-pretooluse.js`) — not a live screen capture, but the exact `permissionDecisionReason` strings the hook produces.*
